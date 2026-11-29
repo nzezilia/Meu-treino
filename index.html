@@ -176,7 +176,16 @@ function vToday(){const d=today(),dw=pd(d).getDay(),sf=sug(d),L=S.act?S.act.item
  '<button class="ti ti4" data-a="tab" data-i="4"><small>Peso</small><b>'+(kg?f1(kg):'—')+'</b><small>'+(kg&&w0&&S.weight[w0]!=kg?(kg<S.weight[w0]?'−':'+')+f1(Math.abs(kg-S.weight[w0]))+' kg em 30 dias':C.bf?f1(C.bf)+'% gordura':kg?'kg':'toque para registrar')+'</small></button>'+
  '<button class="ti ti5" data-a="w" data-n="300"><small>Água · toque +300 ml</small><b>'+f1(w/1000)+' L</b><small>meta '+f1(S.wg/1000)+' L</small>'+bar(w,S.wg)+'</button>'+
  '<button class="ti ti6" data-a="gosleep"><span><small>Sono de ontem</small><b style="font-size:26px;display:block">'+(sl?fh(sl.h)+' · '+sl.q+'/5':'Registrar')+'</b></span><span style="font-size:34px">🌙</span></button></div>'+
- (S.sample?'<p class="emp">Você está vendo dados de exemplo. Apague em ⋯ → Histórico → Dados.</p>':'')}
+ vWeek()+(S.sample?'<p class="emp">Você está vendo dados de exemplo. Apague em ⋯ → Histórico → Dados.</p>':'')}
+function vWeek(){const o=UI.wo||0,t=today(),a=addD(t,7*o-(pd(t).getDay()+6)%7),D=[0,1,2,3,4,5,6].map(i=>addD(a,i)),z=D[6],inW=x=>x>=a&&x<=z,
+ W=S.wk.filter(w=>inW(w.date)),R=S.runs.filter(r=>inW(r.date)),td=D.filter(x=>ok('t',x)).length,F=D.filter(x=>(S.food[x]||[]).length),av=(L,f)=>L.length?sum(L.map(f))/L.length:null,
+ kc=av(F,kcalOf),pr=av(F,x=>sum(S.food[x].map(i=>+i.p||0))),sa=av(D.filter(x=>S.sleep[x]),x=>S.sleep[x].h),wk=Object.keys(S.weight).sort(),wi=wk.filter(inW),pb=wk.filter(x=>x<a).pop(),
+ w1=wi.length?S.weight[wi[wi.length-1]]:null,w0=pb?S.weight[pb]:wi.length>1?S.weight[wi[0]]:null,dW=w1!=null&&w0!=null?w1-w0:null,
+ ch=(v,l)=>'<div class="chip"><b>'+v+'</b><small>'+l+'</small></div>';
+ return'<div class="c" id="wsum"><div class="row" style="justify-content:space-between"><button class="ic" data-a="wkn" data-n="-1" aria-label="Semana anterior">‹</button><h2 style="margin:0;text-align:center">📊 '+(o?fd(a)+' a '+fd(z):'Esta semana')+'</h2><button class="ic" data-a="wkn" data-n="1" aria-label="Próxima semana"'+(o?'':' disabled style="visibility:hidden"')+'>›</button></div>'+
+ '<div class="g3" style="margin-top:10px">'+ch(td+'/7','dias de treino'+(W.length+R.length?' · '+(W.length+R.length)+' sessões':''))+ch(Math.round(sum(W.map(w=>sum(w.items.map(vol))))).toLocaleString('pt-BR'),'kg de volume')+ch(cm(+sum(R.map(r=>r.km)).toFixed(1)),'km corridos')+
+ ch(kc==null?'—':Math.round(kc),'kcal/dia'+(F.length?' · '+F.length+' d':''))+ch(pr==null?'—':Math.round(pr)+' g','proteína/dia')+ch(sa==null?'—':fh(sa),'sono/noite')+'</div>'+
+ '<p class="mu" style="margin:8px 2px 0">⚖️ Peso: '+(dW==null?(w1!=null?f1(w1)+' kg (sem registro anterior para comparar)':'sem registro na semana'):f1(w1)+' kg ('+(dW>0?'+':dW<0?'−':'±')+f1(Math.abs(dW))+' kg na semana)')+'</p></div>'}
 const exS=()=>[...S.ex].sort((a,b)=>a.n.localeCompare(b.n,'pt-BR'));
 const paceF=p=>{p=Math.round(p);return Math.floor(p/60)+':'+pad(p%60)},tF=x=>{x=Math.round(x);return(x>=3600?Math.floor(x/3600)+':'+pad(Math.floor(x%3600/60)):Math.floor(x/60))+':'+pad(x%60)},
  parseT=t=>{const a=t.trim().split(':').map(Number);return!t.trim()||a.some(x=>isNaN(x)||x<0)?0:a.length==1?a[0]*60:a.length==2?a[0]*60+a[1]:a[0]*3600+a[1]*60+a[2]};
@@ -320,6 +329,7 @@ ss:()=>{const b=$('#sb').value,w=$('#sw').value;if(!b||!w)return toast('Informe 
  after('s',()=>S.sleep[today()]={bed:b,wake:w,h:+(x/60).toFixed(2),q:UI.q});render();toast('Sono: '+fh(x/60))},
 gosleep:()=>{A.tab({i:3});setTimeout(()=>{const e=$('#sleepc');e&&e.scrollIntoView()},50)},
 wts:()=>{const v=+$('#wti').value;if(v>0){S.weight[DD()]=v;save();render();toast('Peso salvo')}},
+wkn:d=>{UI.wo=Math.min(0,(UI.wo||0)+ +d.n);render()},
 mo:d=>{const[y,m]=UI.m.split('-').map(Number),n=new Date(y,m-1+ +d.n,1);UI.m=n.getFullYear()+'-'+pad(n.getMonth()+1);render()},
 cd:d=>{const x=d.d,sl=S.sleep[x];modal('<h2>'+fd(x)+'</h2><p>💪 '+(ok('t',x)?'Treino feito':planned(x)?'Treino previsto':'Descanso')+'<br>💧 '+waterOf(x)+' ml<br>🌙 '+(sl?fh(sl.h):'sem registro')+'</p><button class="b" data-a="fr" data-d="'+x+'">'+(S.free[x]?'Remover dia livre':'Marcar dia livre / descanso extra')+'</button><div style="margin-top:8px"><button class="b b2" data-a="cl">Fechar</button></div>')},
 fr:d=>{const x=d.d;if(S.free[x])delete S.free[x];else{const dw=(pd(x).getDay()+6)%7,st=addD(x,-dw);if([0,1,2,3,4,5,6].some(i=>S.free[addD(st,i)]))return toast('Limite: 1 dia livre por semana')}save();close();render()},
