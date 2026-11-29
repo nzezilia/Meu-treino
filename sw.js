@@ -7,3 +7,5 @@ self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
  if(r.method!='GET'||(u.origin!=location.origin&&u.host!='cdn.jsdelivr.net'))return; // Supabase API calls go straight to the network
  e.respondWith(fetch(r).then(res=>{if(res.ok){const cl=res.clone();caches.open(C).then(c=>c.put(r,cl))}return res})
   .catch(()=>caches.match(r,{cacheName:C,ignoreSearch:true}).then(m=>m||(r.mode=='navigate'?caches.match('./index.html',{cacheName:C}):Response.error()))))});
+// toque na notificação: volta para o app aberto ou abre um novo
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:'window'}).then(l=>l.length?l[0].focus():self.clients.openWindow('./')))});

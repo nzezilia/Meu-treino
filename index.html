@@ -95,7 +95,7 @@ const TR0=[['Flexão',['wall','incl','knee','push','diam','decl'],1],['Agachamen
 let S,UI={tab:0,d:new Date().getDay(),m:today().slice(0,7),q:3,ex:null,rest:null,cb:null,ew:null,mem:false,u:{}},sb=null,SBU=null;
 const SBJS='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js',PQ='fphq';
 function mk(sample){
- const s={ex:EX0.map(x=>({id:x[0],n:x[1],t:x[2]||'r',g:x[2]=='t'?{s:3,r:30}:{s:3,r:x[2]?10:12}})),tr:TR0.map((x,i)=>({id:'t'+i,n:x[0],l:[...x[1]],c:x[2]})),plan:{0:[],1:[],2:[],3:[],4:[],5:[],6:[]},wk:[],water:{},sleep:{},weight:{},free:{},wg:2500,sg:8,rest:60,defer:{},act:null,sample:!!sample,id:1,v:2,prof:{sx:'',h:0,nasc:'',af:1.375,obj:0,pk:1.6,gp:25},meas:{},food:{},ph:[],ts:0,fichas:[],fn:0,myf:[],fav:[]};
+ const s={ex:EX0.map(x=>({id:x[0],n:x[1],t:x[2]||'r',g:x[2]=='t'?{s:3,r:30}:{s:3,r:x[2]?10:12}})),tr:TR0.map((x,i)=>({id:'t'+i,n:x[0],l:[...x[1]],c:x[2]})),plan:{0:[],1:[],2:[],3:[],4:[],5:[],6:[]},wk:[],water:{},sleep:{},weight:{},free:{},wg:2500,sg:8,rest:60,defer:{},act:null,sample:!!sample,id:1,v:2,prof:{sx:'',h:0,nasc:'',af:1.375,obj:0,pk:1.6,gp:25},meas:{},food:{},ph:[],ts:0,fichas:[],fn:0,myf:[],fav:[],rem:{w:0,wi:2,wa:8,wb:22,t:0,th:'18:00'}};
  if(sample){
   s.plan[1]=['incl','chair','pk','br'];s.plan[2]=['lunge','crunch','jj','pk'];s.plan[4]=['incl','chair','kr','br'];s.plan[5]=['lunge','crunch','burp','pk'];s.plan[6]=['incl','chair','pk','br'];
   for(let i=14;i>=1;i--){
@@ -205,7 +205,12 @@ function vHab(){const d=today(),w=waterOf(d),sl=S.sleep[d]||S.sleep[last7().reve
  return'<h1>Hábitos</h1><div class="c"><h2>💧 Água</h2>'+prog(w,S.wg)+'<p><b>'+w+'</b> / '+S.wg+' ml</p><div class="g4"><button class="b" data-a="w" data-n="200">+200</button><button class="b" data-a="w" data-n="300">+300</button><button class="b" data-a="w" data-n="500">+500</button><button class="b b2" data-a="wu">↶</button></div>'+
  '<div class="row"><input id="wc" type="number" placeholder="Outro valor (ml)" style="flex:1"><button class="b sm" data-a="wcu" style="min-height:50px">Adicionar</button></div><label>Meta diária (ml)</label><div class="row"><input id="wgi" type="number" value="'+S.wg+'" style="flex:1"><button class="b b2 sm" data-a="wgs" style="min-height:50px">Salvar</button></div>'+barC(l7.map(waterOf),lb,S.wg,'var(--wt)')+'</div>'+
  '<div class="c" id="sleepc"><h2>🌙 Sono</h2><div class="g2"><div><label>Dormi às</label><input id="sb" type="time" value="'+sl.bed+'"></div><div><label>Acordei às</label><input id="sw" type="time" value="'+sl.wake+'"></div></div><label>Qualidade</label><div class="q">'+[1,2,3,4,5].map(n=>'<button class="'+(n==UI.q?'on':'')+'" data-a="sq" data-n="'+n+'">'+n+'</button>').join('')+'</div><div style="margin-top:8px"><button class="b" data-a="ss">Salvar sono</button></div>'+
- '<label>Meta de sono (horas)</label><div class="row"><input id="sgi" type="number" step="0.5" value="'+S.sg+'" style="flex:1"><button class="b b2 sm" data-a="sgs" style="min-height:50px">Salvar</button></div>'+barC(l7.map(x=>S.sleep[x]?S.sleep[x].h:0),lb,S.sg,'var(--sl)')+'</div>'}
+ '<label>Meta de sono (horas)</label><div class="row"><input id="sgi" type="number" step="0.5" value="'+S.sg+'" style="flex:1"><button class="b b2 sm" data-a="sgs" style="min-height:50px">Salvar</button></div>'+barC(l7.map(x=>S.sleep[x]?S.sleep[x].h:0),lb,S.sg,'var(--sl)')+'</div>'+vRem()}
+function vRem(){const r=S.rem,np=typeof Notification=='undefined'?'x':Notification.permission;
+ return'<div class="c" id="remc"><h2>🔔 Lembretes</h2>'+(np=='granted'?'':np=='x'?'<p class="mu">Este navegador não mostra notificações; os lembretes aparecem como aviso dentro do app.</p>':'<button class="b" data-a="rnp">Permitir notificações</button>')+
+ '<label class="row" style="color:var(--tx);font-size:16px;margin-top:10px"><input id="r_w" type="checkbox" style="width:24px;min-height:24px"'+(r.w?' checked':'')+'> 💧 Água a cada</label><div class="g3"><div><label>Horas</label><input id="r_wi" type="number" step="0.5" min="0.5" value="'+r.wi+'"></div><div><label>Das</label><input id="r_wa" type="number" min="0" max="23" value="'+r.wa+'"></div><div><label>Até</label><input id="r_wb" type="number" min="1" max="24" value="'+r.wb+'"></div></div>'+
+ '<label class="row" style="color:var(--tx);font-size:16px;margin-top:10px"><input id="r_t" type="checkbox" style="width:24px;min-height:24px"'+(r.t?' checked':'')+'> 💪 Treino, se ainda não treinou, às</label><input id="r_th" type="time" value="'+r.th+'">'+
+ '<div style="margin-top:8px"><button class="b" data-a="rsv">Salvar lembretes</button></div><p class="mu" style="font-size:12px">Avisam enquanto o app está aberto ou foi minimizado há pouco. Com o app fechado o celular não roda lembretes de um app web (no iPhone, nunca).</p></div>'}
 function vBody(){const P=S.prof,kg=lastW(),C=comp(),mf=UI.mf||'cin',td=S.meas[DD()]||{},
  wt=Object.keys(S.weight).sort().map(x=>[x,S.weight[x]]),mp=Object.keys(S.meas).sort().map(d=>[d,mf=='navy'?(()=>{const m=S.meas[d],v=P.h&&P.sx&&m.cin&&m.pes?F.navy(P.sx,+P.h,m.cin,m.pes,m.qua||0):0;return v>0?+v.toFixed(1):0})():S.meas[d][mf]||0]).filter(x=>x[1]>0),
  ph=[...S.ph].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0),pa=S.ph.some(p=>p.id==UI.cpa)?UI.cpa:ph[0]&&ph[0].id,pb=S.ph.some(p=>p.id==UI.cpb)?UI.cpb:ph.length&&ph[ph.length-1].id,pl=p=>fd(p.date)+' · '+p.v;
@@ -254,6 +259,15 @@ function render(){$('#mn').innerHTML=[vToday,vTreino,vProg,vHab,vBody,vNut,vHist
 function tick(){const t=$('#tot');if(t&&S.act)t.textContent=mmss((Date.now()-S.act.start)/1000);const rb=$('#rb');if(!UI.rest||!S.act){rb.hidden=true;return}rb.hidden=false;const l=Math.ceil((UI.rest.end-Date.now())/1000);
  if(l>0){rb.className='';$('#rt').textContent='⏱ Descanso '+mmss(l)}else{rb.className='fl';$('#rt').textContent='✅ Acabou! Próxima série';if(!UI.rest.f){UI.rest.f=1;navigator.vibrate&&navigator.vibrate([300,150,300])}}}
 setInterval(tick,500);
+// ---- lembretes locais: checados a cada minuto e ao voltar ao app; estado (último aviso) fica só neste aparelho
+const remG=()=>{try{return JSON.parse(ls('frem'))||{}}catch(e){return{}}},remS=o=>{try{localStorage.setItem('frem',JSON.stringify({...remG(),...o}))}catch(e){}};
+function notify(t,b){const go=()=>toast(t+' · '+b);if(typeof Notification=='undefined'||Notification.permission!='granted')return go();
+ (navigator.serviceWorker?navigator.serviceWorker.getRegistration():Promise.resolve()).then(r=>r?r.showNotification(t,{body:b,icon:'icon-192.png',tag:t}):new Notification(t,{body:b,icon:'icon-192.png'})).catch(go)}
+function remind(now){now=now||new Date();const r=S.rem,g=remG(),h=now.getHours()+now.getMinutes()/60,d=ds(now),t=now.getTime(),w=waterOf(d);
+ if(r.w&&h>=r.wa&&h<r.wb&&w<S.wg&&t-Math.max(g.w||0,g.nw||0)>=r.wi*36e5){remS({nw:t});notify('💧 Hora de beber água',w+' de '+S.wg+' ml hoje')}
+ const[th,tm]=r.th.split(':').map(Number);
+ if(r.t&&h>=th+tm/60&&g.nt!=d&&!wOn(d).length&&(planned(d)||S.fichas.length)){remS({nt:d});const nx=nxF();notify('💪 Hora do treino',nx?'Próxima ficha: '+nx.n:'Treino de hoje: '+S.plan[pd(d).getDay()].map(i=>exb(i).n).slice(0,3).join(', '))}}
+setInterval(()=>remind(),60000);document.addEventListener('visibilitychange',()=>document.visibilityState=='visible'&&remind());
 const pick=(title,act,extra)=>modal('<h2>'+title+'</h2>'+(extra||'')+S.ex.map(e=>'<button class="b b2" style="margin-bottom:6px;text-align:left" data-a="'+act+'" data-x="'+e.id+'">'+esc(e.n)+'</button>').join('')+'<button class="b b2" data-a="cl">Cancelar</button>');
 const newIt=id=>{const e=exb(id),l=last(id),kg=l&&l.kg;return{ex:id,sk:0,sets:Array.from({length:e.g.s},(_,j)=>e.t=='k'?{v:e.g.r,d:0,kg:kg?kg[Math.min(j,kg.length-1)]:0}:{v:e.g.r,d:0})}};
 function startW(dw){const pl=S.plan[dw];if(!pl.length){UI.tab=1;UI.d=dw;render();return toast('Adicione exercícios a este dia')}startL(pl)}
@@ -295,7 +309,7 @@ lv:d=>modal('<h2>'+esc(exb(S.tr.find(t=>t.id==d.t).l[+d.i]).n)+'</h2><button cla
 lvc:d=>{const t=S.tr.find(t=>t.id==d.t),a=t.l[t.c],b=t.l[+d.i];for(const k in S.plan)S.plan[k]=S.plan[k].map(i=>i==a?b:i);t.c=+d.i;save();close();render()},
 lvr:d=>{const t=S.tr.find(t=>t.id==d.t);if(t.l.length<2)return toast('A trilha precisa de ao menos 1 nível');const i=+d.i;t.l.splice(i,1);if(t.c>=i)t.c=Math.max(0,t.c-1);save();close();render()},
 lva:d=>pick('Adicionar nível ao fim da trilha','lvp','<input type="hidden" id="tt" value="'+d.t+'">'),lvp:d=>{S.tr.find(t=>t.id==$('#tt').value).l.push(d.x);save();close();render()},
-w:d=>{const b=waterOf(today());after('w',()=>(S.water[today()]=S.water[today()]||[]).push(+d.n));if(b<S.wg&&waterOf(today())>=S.wg)toast('🎉 Meta de água batida!');render()},
+w:d=>{remS({w:Date.now()});const b=waterOf(today());after('w',()=>(S.water[today()]=S.water[today()]||[]).push(+d.n));if(b<S.wg&&waterOf(today())>=S.wg)toast('🎉 Meta de água batida!');render()},
 wcu:()=>{const n=+$('#wc').value;if(n>0)A.w({n})},wu:()=>{const a=S.water[today()];if(a&&a.length){a.pop();save();render()}},
 wgs:()=>{S.wg=Math.max(500,+$('#wgi').value||2500);save();render()},sgs:()=>{S.sg=Math.max(1,+$('#sgi').value||8);save();render()},
 sq:d=>{UI.q=+d.n;const b=$('#sb').value,w=$('#sw').value;render();$('#sb').value=b;$('#sw').value=w},
@@ -337,6 +351,8 @@ fadd:()=>{fsv();pick('Adicionar à ficha','fpa')},fpa:d=>{fCur().l.push(d.x);sav
 fup:d=>{fsv();const l=fCur().l,i=+d.i;if(i>0)[l[i-1],l[i]]=[l[i],l[i-1]];save();feM()},frm:d=>{fsv();fCur().l.splice(+d.i,1);save();feM()},
 fok:()=>{fsv();save();close();render()},fdl:()=>ask('Excluir esta ficha? O histórico de treinos continua.',()=>{S.fichas=S.fichas.filter(f=>f.id!=UI.fe);save();render()}),
 per:d=>{UI.per=+d.n;render()},
+rnp:()=>Notification.requestPermission().then(()=>render()),
+rsv:()=>{const r=S.rem,n=(id,a,b,v)=>{const x=$(id).value;return Math.min(b,Math.max(a,x===''||isNaN(+x)?v:+x))};r.w=$('#r_w').checked?1:0;r.wi=n('#r_wi',.5,12,2);r.wa=n('#r_wa',0,23,8);r.wb=n('#r_wb',r.wa+1,24,22);r.t=$('#r_t').checked?1:0;r.th=$('#r_th').value||'18:00';save();render();toast('Lembretes salvos');remind()},
 sbin:()=>auth(0),sbup:()=>auth(1),syn:()=>sync(1),
 sbout:()=>ask('Sair da nuvem? Os dados continuam neste aparelho.',async()=>{await sb.auth.signOut().catch(()=>{});SBU=null;render()}),
 usecl:()=>{pull(UI.R);close();toast('Dados da nuvem carregados')},usedv:()=>{close();localStorage.setItem(KEY+'_bak',JSON.stringify(UI.R));push().then(()=>toast('Nuvem atualizada'),x=>toast('Falha: '+x.message))},
