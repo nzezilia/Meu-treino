@@ -379,12 +379,34 @@ async function sbInit(){const c=CF();if(!c.u||!c.k)return;if(!window.supabase)aw
 async function auth(up){const c={u:(()=>{try{return new URL($('#c_u').value.trim()).origin}catch(e){return''}})(),k:$('#c_k').value.trim()},e=$('#c_e').value.trim(),p=$('#c_p').value;if(!/^https:\/\//.test(c.u)||!c.k||!e||!p)return toast('Preencha URL (https), chave, e-mail e senha');
  try{localStorage.setItem('fcloud',JSON.stringify(c));await sbInit();const{data,error}=await sb.auth[up?'signUp':'signInWithPassword']({email:e,password:p});if(error)throw error;SBU=data.session&&data.session.user;
   if(!SBU)return toast('Conta criada: confirme o e-mail e depois toque em Entrar');render();sync(1)}catch(x){toast('Erro: '+(x.message||x))}}
-async function push(){const o=S.sv;S.sv=S.ts;S.uid=SBU.id;const{error}=await sb.from('ftrack').upsert({user_id:SBU.id,data:S,updated_at:new Date().toISOString()});if(error){S.sv=o;throw error}save(1)}
-function pull(R){try{localStorage.setItem(KEY+'_bak',JSON.stringify(S))}catch(e){}S=mig(R);S.sv=S.ts;save(1);render()}
+// ---- junção em 3 vias: base = última versão sincronizada; junta o que mudou aqui com o que mudou na nuvem
+const cs=v=>v&&typeof v=='object'?Array.isArray(v)?'['+v.map(cs).join(',')+']':'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+cs(v[k])).join(',')+'}':JSON.stringify(v);
+const isO=x=>x&&typeof x=='object'&&!Array.isArray(x);
+function m3(b,l,r,lw){if(cs(l)==cs(r))return l;if(cs(l)==cs(b))return r;if(cs(r)==cs(b))return l;
+ if(isO(l)&&isO(r)){const B=isO(b)?b:{},o={};new Set([...Object.keys(l),...Object.keys(r)]).forEach(k=>{
+  if(!(k in l)){if(!(k in B&&cs(r[k])==cs(B[k])))o[k]=r[k];return} // apagado aqui: some só se a nuvem não mexeu
+  if(!(k in r)){if(!(k in B&&cs(l[k])==cs(B[k])))o[k]=l[k];return}
+  o[k]=m3(B[k],l[k],r[k],lw)});return o}
+ if(Array.isArray(l)&&Array.isArray(r)){const B=Array.isArray(b)?b:[],hid=a=>a.every(x=>isO(x)&&x.id!=null);
+  if(hid(l)&&hid(r)&&(l.length||r.length)){const bm=new Map(B.filter(isO).map(x=>[x.id,x])),rm=new Map(r.map(x=>[x.id,x])),lm=new Map(l.map(x=>[x.id,x])),o=[];let mx=Math.max(0,...l.concat(r).map(x=>+x.id||0));
+   l.forEach(x=>{const y=rm.get(x.id),bx=bm.get(x.id);if(!y){if(!(bx&&cs(x)==cs(bx)))o.push(x);return}
+    if(!bx&&cs(x)!=cs(y)){o.push(x,{...y,id:typeof y.id=='number'?++mx:y.id+'_2'});return} // mesmo id criado nos dois aparelhos: fica com os dois
+    o.push(m3(bx,x,y,lw))});
+   r.forEach(y=>{if(!lm.has(y.id)&&!(bm.has(y.id)&&cs(y)==cs(bm.get(y.id))))o.push(y)});return o}
+  // listas sem id (água, alimentos do dia, rotina): soma o que cada lado acrescentou; apagar vale se um dos lados apagou
+  const n=a=>{const m=new Map();a.forEach(x=>{const k=cs(x);m.set(k,(m.get(k)||0)+1)});return m},bc=n(B),lc=n(l),rc=n(r),t=new Map(),P=x=>Math.max(0,x);
+  new Set([...bc.keys(),...lc.keys(),...rc.keys()]).forEach(k=>{const b0=bc.get(k)||0,l0=lc.get(k)||0,r0=rc.get(k)||0;t.set(k,P(b0+P(l0-b0)+P(r0-b0)-Math.max(P(b0-l0),P(b0-r0))))});
+  const o=[];l.concat(r).forEach(x=>{const k=cs(x);if(t.get(k)>0){o.push(x);t.set(k,t.get(k)-1)}});return o}
+ return lw?l:r} // valor simples alterado nos dois lados: vale o mais recente
+console.assert(cs(m3({a:1,w:[500]},{a:2,w:[500,300]},{a:1,w:[500,200]}))==cs({a:2,w:[500,300,200]})&&cs(m3({wk:[{id:1}]},{wk:[{id:1},{id:2,x:1}]},{wk:[{id:1},{id:2,x:2}]}).wk.map(x=>x.id))=='[1,2,3]'&&cs(m3([1,2],[2],[1,2]))=='[2]','m3');
+const baseG=()=>{try{return JSON.parse(ls(KEY+'_base'))}catch(e){return null}},baseS=()=>{try{localStorage.setItem(KEY+'_base',JSON.stringify(S))}catch(e){}};
+async function push(){const o=S.sv;S.sv=S.ts;S.uid=SBU.id;const{error}=await sb.from('ftrack').upsert({user_id:SBU.id,data:S,updated_at:new Date().toISOString()});if(error){S.sv=o;throw error}save(1);baseS()}
+function pull(R){try{localStorage.setItem(KEY+'_bak',JSON.stringify(S))}catch(e){}S=mig(R);S.sv=S.ts;save(1);baseS();render()}
 async function sync(m){if(!SBU||sync.on)return;sync.on=1;try{await phUp();const{data:r,error}=await sb.from('ftrack').select('data').maybeSingle();if(error)throw error;const R=r&&r.data;
- if(R&&R.ts==S.ts){if(S.sv!=R.ts){S.sv=R.ts;save(1)}}
+ if(R&&R.ts==S.ts){if(S.sv!=R.ts){S.sv=R.ts;save(1)}if(!baseG())baseS()}
  else if(!R||S.sv==R.ts)await push(); // nuvem não mudou desde a última vez: envia
  else if(S.ts==S.sv||!S.ts||(S.uid&&S.uid!=SBU.id))pull(R); // aparelho não mudou, é instalação nova (ts 0) ou é de outra conta: baixa
+ else if((B=>B&&B.ts==S.sv)(baseG())){try{localStorage.setItem(KEY+'_bak',JSON.stringify(S))}catch(e){}const M=mig(m3(baseG(),S,R,S.ts>R.ts));M.id=Math.max(M.id||1,...M.wk.map(w=>+w.id+1||1));S=M;save();await push();render();m&&toast('Mudanças juntadas ✅')} // os dois mudaram: junta
  else{UI.R=R;modal('<h2>Dados diferentes</h2><p>Este aparelho e a nuvem mudaram desde a última sincronização. Qual versão manter? A outra fica como backup (Histórico → Nuvem → Restaurar).</p><button class="b" data-a="usecl">Usar a da nuvem ('+new Date(R.ts).toLocaleString('pt-BR')+')</button><div style="margin-top:8px"><button class="b b2" data-a="usedv">Usar a deste aparelho</button></div>');m=0}
  m&&toast('Sincronizado ✅')}catch(x){m&&toast('Falha na sincronização: '+(x.message||x))}sync.on=0}
 addEventListener('online',()=>sync());document.addEventListener('visibilitychange',()=>document.visibilityState=='visible'&&sync());
