@@ -5,13 +5,13 @@
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2f2418"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 :root{--bg:#f5efe6;--card:#fff;--tx:#2f2418;--mu:#8b7a66;--pr:#c46a3c;--prt:#fff7ee;--ok:#7d8b5a;--bad:#b5442e;--bd:#e8dccb;--wt:#3c5a6e;--sl:#7d8b5a;--t1:#c46a3c;--t2:#e3b448;--t3:#7d8b5a;--t4:#e8d8c3;--t5:#3c5a6e;--nav:#2f2418;--navt:#cdbba3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1c1611;--card:#2a221b;--tx:#f3e9dc;--mu:#a8957f;--pr:#e08a5a;--prt:#1c1611;--ok:#a3b27a;--bad:#e2765c;--bd:#3a2f25;--wt:#7fa6bf;--sl:#a3b27a;--t1:#a8552c;--t2:#b98a24;--t3:#5f6b40;--t4:#4a3d30;--t5:#2d4656;--nav:#0f0b08;--navt:#a8957f}}
-:root[data-theme=dark]{--bg:#1c1611;--card:#2a221b;--tx:#f3e9dc;--mu:#a8957f;--pr:#e08a5a;--prt:#1c1611;--ok:#a3b27a;--bad:#e2765c;--bd:#3a2f25;--wt:#7fa6bf;--sl:#a3b27a;--t1:#a8552c;--t2:#b98a24;--t3:#5f6b40;--t4:#4a3d30;--t5:#2d4656;--nav:#0f0b08;--navt:#a8957f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e0b09;--card:#17120e;--tx:#f6eee3;--mu:#a8957f;--pr:#e8823f;--prt:#120d09;--ok:#a3b27a;--bad:#e2765c;--bd:#2e251d;--wt:#7fa6bf;--sl:#a3b27a;--t1:#a8552c;--t2:#b98a24;--t3:#5f6b40;--t4:#4a3d30;--t5:#2d4656;--nav:#0f0b08;--navt:#a8957f}}
+:root[data-theme=dark]{--bg:#0e0b09;--card:#17120e;--tx:#f6eee3;--mu:#a8957f;--pr:#e8823f;--prt:#120d09;--ok:#a3b27a;--bad:#e2765c;--bd:#2e251d;--wt:#7fa6bf;--sl:#a3b27a;--t1:#a8552c;--t2:#b98a24;--t3:#5f6b40;--t4:#4a3d30;--t5:#2d4656;--nav:#0f0b08;--navt:#a8957f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{background:var(--bg);color:var(--tx);font:16px/1.4 "Trebuchet MS",system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px));overflow-x:hidden}
 main{max-width:560px;margin:0 auto;padding:14px 12px}
-h1{font:400 30px/1.15 Georgia,"Times New Roman",serif;margin:6px 2px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font:900 34px/1.05 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.02em;text-transform:uppercase;margin:6px 2px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 h2{font-size:17px;margin:0 0 8px}p{margin:6px 0}small,.mu{color:var(--mu)}
 .c{background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:14px;margin-bottom:12px}
 .hl{border:2px solid var(--pr)}
@@ -67,7 +67,7 @@ label{display:block;font-size:13px;color:var(--mu);margin:8px 0 2px}
 .emp{text-align:center;color:var(--mu);padding:14px}
 .wk{display:flex;gap:6px;margin:0 0 12px}.wk button{flex:1;border:0;background:var(--card);color:var(--mu);border-radius:14px;padding:6px 0;font-size:11px;min-height:54px}.wk b{display:block;font-size:16px;color:var(--tx)}.wk .on{background:var(--tx);color:var(--bg)}.wk .on b{color:var(--bg)}.wk i{display:block;width:6px;height:6px;border-radius:50%;background:var(--t1);margin:3px auto 0}
 .mo{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(118px,auto);gap:10px;margin-bottom:12px}
-.ti{border:0;border-radius:26px;padding:16px;text-align:left;font:inherit;color:#fff7ee;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start}.ti small{font-size:12px;opacity:.8;color:inherit}.ti b{font:400 34px/1.1 Georgia,serif;margin:2px 0}
+.ti{border:0;border-radius:26px;padding:16px;text-align:left;font:inherit;color:#fff7ee;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start}.ti small{font-size:12px;opacity:.8;color:inherit}.ti b{font:900 32px/1.1 system-ui,-apple-system,sans-serif;margin:2px 0}
 .ti1{background:var(--t1)}.ti2{background:var(--t2);color:#2f2418}.ti3{background:var(--t3);grid-row:span 2}.ti4{background:var(--t4);color:var(--tx)}.ti5{background:var(--t5)}.ti6{background:var(--card);color:var(--tx);grid-column:span 2;flex-direction:row;justify-content:space-between;align-items:center;border:1px solid var(--bd)}
 .ti3 ul{margin:8px 0 0;padding:0;list-style:none;font-size:13px;line-height:1.7}.ti3 .b{margin-top:auto;background:#f4f7ea;color:#3d4a24;min-height:46px}
 .ti .bar{width:100%;height:6px;border-radius:3px;background:rgba(255,255,255,.3);margin-top:auto}.ti .bar i{display:block;height:100%;border-radius:3px;background:currentColor}
@@ -95,6 +95,7 @@ label{display:block;font-size:13px;color:var(--mu);margin:8px 0 2px}
 .jz .jm{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px 10px;margin:8px 0;min-height:86px}.jz .jm b{font:800 20px/1.15 system-ui,-apple-system,sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.6)}.jz .jm small{color:#d9c8b2}
 .jz .jt .on{background:#f6eee3;color:#15110d}.jz .ic{background:rgba(0,0,0,.35);color:#f6eee3;border-color:#4a3d30}
 .mc .jci{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block;margin:6px 0}.mc .jth{width:36px;height:36px;object-fit:cover;border-radius:8px;vertical-align:middle;margin-right:8px;aspect-ratio:auto;display:inline-block}
+.tcv{position:relative;height:190px;border-radius:24px;overflow:hidden;margin-bottom:-70px}.tcv img{width:100%;height:100%;object-fit:cover;display:block}.tcv::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,var(--bg))}.tcv+h1,.tcv+h1+p{position:relative;z-index:1;text-shadow:0 2px 10px rgba(0,0,0,.5)}
 .jcard{text-align:center;background:#15110d;color:#f6eee3;border-radius:20px;padding:18px;margin-bottom:10px}.jcard h2{font-size:24px}
 </style></head><body>
 <main id="mn"></main>
@@ -303,7 +304,7 @@ function vHist(){const st=['t','w','s'].map(streak),nm=['💪 Treino','💧 Águ
  (ls(KEY+'_bak')?'<div style="margin-top:8px"><button class="b b2" data-a="bak">Restaurar versão anterior à última sincronização</button></div>':'')+'</div>';
  h+='<div class="c"><h2>Dados e backup</h2><label>Backup (copie o texto)</label><textarea id="bx" readonly>'+esc(JSON.stringify(S))+'</textarea><div style="margin:6px 0"><button class="b b2" data-a="exp">Copiar backup</button></div><label>Importar backup (cole o texto)</label><textarea id="bi"></textarea><div class="g2"><button class="b b2" data-a="imp">Importar</button><button class="b b2" data-a="theme">Tema</button></div><div class="g2">'+(S.sample?'<button class="b bd" data-a="clrs">Apagar exemplos</button>':'')+'<button class="b bd" data-a="clra">Apagar tudo</button></div></div>';
  return h}
-function render(){$('#mn').innerHTML=[vToday,vTreino,vProg,vHab,vBody,vNut,vHist,vJ][UI.tab]();document.body.classList.toggle('jdk',UI.tab==7);imgs();document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.i?b.dataset.i==UI.tab:[2,3,6].includes(UI.tab)));tick();jChk()}
+function render(){$('#mn').innerHTML=(jId('t'+UI.tab)&&!(UI.tab==1&&S.act)?'<div class="tcv"><img data-ph="'+jId('t'+UI.tab)+'" alt=""></div>':'')+[vToday,vTreino,vProg,vHab,vBody,vNut,vHist,vJ][UI.tab]();document.body.classList.toggle('jdk',UI.tab==7);imgs();document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.i?b.dataset.i==UI.tab:[2,3,6].includes(UI.tab)));tick();jChk()}
 function tick(){const t=$('#tot');if(t&&S.act)t.textContent=mmss((Date.now()-S.act.start)/1000);const rb=$('#rb');if(!UI.rest||!S.act){rb.hidden=true;return}rb.hidden=false;const l=Math.ceil((UI.rest.end-Date.now())/1000);
  if(l>0){rb.className='';$('#rt').textContent='⏱ Descanso '+mmss(l)}else{rb.className='fl';$('#rt').textContent='✅ Acabou! Próxima série';if(!UI.rest.f){UI.rest.f=1;navigator.vibrate&&navigator.vibrate([300,150,300])}}}
 setInterval(tick,500);
@@ -450,7 +451,7 @@ function jXP(end){const key=S.ts+'|'+end+'|'+S.jg.st+'|'+today();jXP.c=jXP.c||{}
  if(Object.keys(jXP.c).length>6)jXP.c={};return jXP.c[key]={x,av,tot,lv:jLv(tot),n,ser,day:jDay()}}
 const jCl=lv=>CL.filter(c=>lv>=c[0]).pop();
 // imagens da usuária por espaço (h topo, a análise, f foco, x conquistas gerais, e um por atributo para missões/conquistas); ficam no cache 'fotos' + bucket privado, nunca no repositório
-const JS=[['h','Topo (nível)'],['a','Análise de jogador'],['f','Timer de foco'],['x','Conquistas gerais'],...AT.map(a=>[a[0],a[2]+' '+a[1]+' (missões e conquistas)'])];
+const JS=[['t0','Capa da aba Hoje'],['t1','Capa da aba Treino'],['t5','Capa da aba Comida'],['t4','Capa da aba Corpo'],['t3','Capa de Hábitos'],['t2','Capa de Evolução'],['t6','Capa do Histórico'],['h','Jornada: topo (nível)'],['a','Análise de jogador'],['f','Timer de foco'],['x','Conquistas gerais'],...AT.map(a=>[a[0],a[2]+' '+a[1]+' (missões e conquistas)'])];
 const jI=()=>S.jg.ims||(S.jg.ims={}),jId=k=>jI()[k]||(k=='h'?S.jg.im:''),jBg=k=>jId(k)?'<img class="jbg" data-ph="'+jId(k)+'" alt="">':'';
 function jRm(id){if(!id||S.ph.some(p=>p.id==id))return;pqs(pq().filter(x=>x!=id));caches.open('fotos').then(c=>c.delete('ph/'+id)).catch(()=>{});if(SBU)sb.storage.from('fotos').remove([SBU.id+'/'+id+'.jpg'])}
 // arte original (SVG): silhueta no penhasco ao pôr do sol com linhas de velocidade; trocável por uma foto da usuária
@@ -480,7 +481,7 @@ function vJ(){const r=jXP(today()),r1=jXP(addD(S.jg.st,-1)),b=10*(r.lv-1)**2,nx=
   '<p class="mu" style="font-size:12px">Cada minuto vira 1 XP de Foco. Hoje: '+Math.round(S.jg.fo[today()]||0)+' min. Fique no app enquanto foca: um app web não consegue bloquear outros apps.</p></div>'+
  '<div class="c"><div class="row" style="justify-content:space-between"><span class="jl">Total de tarefas concluídas</span><small>desde o Dia 1</small></div><div class="jlv" style="font-size:56px">'+(r.n-r1.n)+'</div>'+lineC(r.ser.map(([d,n])=>[d,n-r1.n]),'var(--ok)')+'</div>'+
  '<div class="c"><div class="row" style="justify-content:space-between"><h2>🏆 Conquistas</h2><small>'+un.length+'/'+ACH.length+'</small></div><div class="jac">'+ACH.map(a=>{const on=un.includes(a);return'<button data-a="jach" data-x="'+a[0]+'">'+jEmb(a[1],on)+'<small>'+(on?a[2]:a[4])+'</small></button>'}).join('')+'</div></div>'+
- '<div class="c"><button class="b b2" data-a="jims">🖼️ Imagens da Jornada</button><button class="b b2" style="margin-top:8px" data-a="jrs">↺ Reiniciar jornada (novo Dia 1)</button><p class="mu" style="font-size:12px">Reiniciar não apaga nenhum registro: só muda o Dia 1 da comparação e do contador.</p></div></div>'}
+ '<div class="c"><button class="b b2" data-a="jims">🖼️ Imagens do app</button><button class="b b2" style="margin-top:8px" data-a="jrs">↺ Reiniciar jornada (novo Dia 1)</button><p class="mu" style="font-size:12px">Reiniciar não apaga nenhum registro: só muda o Dia 1 da comparação e do contador.</p></div></div>'}
 function jCard(a){const k=AT.some(x=>a[0].startsWith(x[0]))?a[0].slice(0,3):'x';modal('<div class="jcard"><h2>'+a[2]+'</h2>'+(jId(k)?'<img class="jci" data-ph="'+jId(k)+'" alt="">':jEmb(a[1],1).replace('width="64" height="64"','width="140" height="140"'))+'<p class="jq">“'+a[3]+'”</p><p class="mu">★ '+a[4]+'</p></div><button class="b" data-a="cl">Continuar</button>')}
 // sobe de nível / conquista nova: avisa uma vez; na primeira abertura marca o que já existia sem avisar
 function jChk(){const r=jXP(today()),ac=S.jg.ac,un=ACH.filter(a=>a[5](r));if(UI.lv&&r.lv>UI.lv)toast('⬆️ Subiu para o nível '+r.lv+'!');UI.lv=r.lv;
@@ -511,7 +512,7 @@ fox:()=>{const f=UI.fo,l=f.end?(f.end-Date.now())/1000:f.left;foEnd(f.dur-l)},
 jsh:()=>{const r=jXP(today()),t='Dia '+Math.min(r.day,JD)+' de '+JD+' da minha jornada · LV '+r.lv+' ('+jCl(r.lv)[1]+') · '+r.tot.toLocaleString('pt-BR')+' XP\n'+AT.map(([a,n,e])=>e+' '+n+' '+r.av[a]).join(' · ')+'\n✅ '+(r.n-jXP(addD(S.jg.st,-1)).n)+' tarefas concluídas';
  if(navigator.share)navigator.share({title:'Minha jornada',text:t}).catch(()=>{});else navigator.clipboard.writeText(t).then(()=>toast('Resumo copiado'),()=>toast(t))},
 jrs:()=>ask('Começar um novo Dia 1 hoje? Nenhum registro é apagado.',()=>{S.jg.st=today();save();render()}),
-jims:()=>modal('<h2>Imagens da Jornada</h2><p class="mu">Use suas próprias imagens (artes, fotos, anime que você tenha). Ficam só neste aparelho e na sua pasta privada da nuvem, como as fotos de progresso.</p>'+JS.map(([k,n])=>'<div class="li"><span>'+(jId(k)?'<img class="jth" data-ph="'+jId(k)+'" alt="">':'')+n+'</span><label class="b b2 sm fl2" style="line-height:42px">'+(jId(k)?'Trocar':'Escolher')+'<input id="jim_'+k+'" type="file" accept="image/*" hidden></label>'+(jId(k)?'<button class="ic" data-a="jimx" data-x="'+k+'" aria-label="Remover">✕</button>':'')+'</div>').join('')+'<button class="b" style="margin-top:8px" data-a="cl">Pronto</button>'),
+jims:()=>modal('<h2>Imagens do app</h2><p class="mu">Use suas próprias imagens (artes, fotos, anime que você tenha). Ficam só neste aparelho e na sua pasta privada da nuvem, como as fotos de progresso.</p>'+JS.map(([k,n])=>'<div class="li"><span>'+(jId(k)?'<img class="jth" data-ph="'+jId(k)+'" alt="">':'')+n+'</span><label class="b b2 sm fl2" style="line-height:42px">'+(jId(k)?'Trocar':'Escolher')+'<input id="jim_'+k+'" type="file" accept="image/*" hidden></label>'+(jId(k)?'<button class="ic" data-a="jimx" data-x="'+k+'" aria-label="Remover">✕</button>':'')+'</div>').join('')+'<button class="b" style="margin-top:8px" data-a="cl">Pronto</button>'),
 jimx:d=>{const k=d.x,id=jId(k);if(k=='h')S.jg.im='';delete jI()[k];jRm(id);save();A.jims()}});
 document.addEventListener('click',e=>{if(e.target.id=='md')return close();const t=e.target.closest('[data-a]');if(t&&A[t.dataset.a])A[t.dataset.a](t.dataset)});
 document.addEventListener('input',e=>{if(e.target.id=='f_q'&&UI.md!=null&&UI.tc){$('#f_gr').value=Math.round(+e.target.value*MED[UI.tc[0]][UI.md][1]);return}if(e.target.id=='f_s'){const q=e.target.value,w=nrm(q).split(/[\s,]+/).filter(Boolean),r=tacoFind(q),o=w.length?S.myf.map((f,i)=>i).filter(i=>w.every(t=>nrm(S.myf[i].n).includes(t))):[];$('#f_r').innerHTML=o.map(i=>'<button class="b b2 sm" style="width:100%;margin-top:6px;text-align:left" data-a="tc" data-o="'+i+'">⭐ '+esc(S.myf[i].n)+' <small>'+S.myf[i].k+' kcal/'+S.myf[i].b+' g</small></button>').join('')+r.map(i=>'<button class="b b2 sm" style="width:100%;margin-top:6px;text-align:left" data-a="tc" data-i="'+i+'">'+esc(TACO[i][0])+' <small>'+TACO[i][1]+' kcal/100 g'+(i>=IBGE_N?' · IBGE':i>=TACO_N?' · USDA':'')+'</small></button>').join('')||(o.length?'':e.target.value.trim()?'<p class="mu">Nada encontrado.</p>':'')}});
@@ -565,7 +566,8 @@ async function sync(m){if(!SBU||sync.on)return;sync.on=1;try{await phUp();const{
  else{UI.R=R;modal('<h2>Dados diferentes</h2><p>Este aparelho e a nuvem mudaram desde a última sincronização. Qual versão manter? A outra fica como backup (Histórico → Nuvem → Restaurar).</p><button class="b" data-a="usecl">Usar a da nuvem ('+new Date(R.ts).toLocaleString('pt-BR')+')</button><div style="margin-top:8px"><button class="b b2" data-a="usedv">Usar a deste aparelho</button></div>');m=0}
  m&&toast('Sincronizado ✅')}catch(x){m&&toast('Falha na sincronização: '+(x.message||x))}sync.on=0}
 addEventListener('online',()=>sync());document.addEventListener('visibilitychange',()=>document.visibilityState=='visible'&&sync());
-try{const th=localStorage.getItem('ftheme');if(th)document.documentElement.dataset.theme=th}catch(e){}
+// tema escuro (estilo Jornada) é o padrão; o claro continua no botão Tema
+document.documentElement.dataset.theme='dark';try{const th=localStorage.getItem('ftheme');if(th)document.documentElement.dataset.theme=th}catch(e){}
 load();save(1);render();sbInit().catch(()=>{});
 if('serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
